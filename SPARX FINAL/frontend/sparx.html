@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPARX Parking</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+
+    <div id="screen-login" class="screen active-screen">
+        <div class="login-header">
+            <div class="login-title">Login</div>
+        </div>
+        <div class="login-form">
+            <div>
+                <label style="color:#666; font-size:14px; display:block; margin-bottom:5px;">Email</label>
+                <input type="text" placeholder="user@sparx.com" class="input-field">
+            </div>
+            <div>
+                <label style="color:#666; font-size:14px; display:block; margin-bottom:5px;">Password</label>
+                <input type="password" placeholder="••••••" class="input-field">
+            </div>
+            <button class="btn-primary" onclick="nav('screen-home')" style="background:#C9D7D9; color:#333; margin-top:10px;">Login</button>
+            <button class="btn-outline" style="border:1px solid #5100FF; color:#5100FF; margin-top:10px;">Don't have an Account?</button>
+        </div>
+        <div class="login-footer">
+            <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/366fef00-273a-4855-9d03-1fc8f016f3b8" style="width: 100px; opacity: 0.5;" alt="Logo">
+        </div>
+    </div>
+
+    <div id="screen-home" class="screen">
+        <div class="home-header">
+            <div style="text-align: center; font-weight: bold; font-size: 18px;">Parking Spaces</div>
+            <div class="tab-switch">
+                <div id="tab-list" class="tab active" onclick="switchTab('list')">List</div>
+                <div id="tab-map" class="tab" onclick="switchTab('map')">Map</div>
+            </div>
+        </div>
+
+        <div id="view-list" class="scroll-content">
+            <div class="section-title">Saved Parking Spaces</div>
+            <div class="parking-card" onclick="nav('screen-confirm')">
+                <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/0f89c979-e091-4b9d-8df7-7a68674df169" class="card-img" alt="Parking">
+                <div class="card-info">
+                    <div class="card-name">BSU - Alangilan Campus</div>
+                    <div class="card-addr">Neptune Street, GCH</div>
+                </div>
+            </div>
+
+            <div class="section-title">All Parking Spaces</div>
+            
+            <div class="parking-card" onclick="nav('screen-confirm')">
+                <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/0f89c979-e091-4b9d-8df7-7a68674df169" class="card-img" alt="Lot 1">
+                <div class="card-info">
+                    <div class="card-name">Parking Lot 1</div>
+                    <div class="card-addr">Mars Street, GCH</div>
+                </div>
+            </div>
+
+            <div class="parking-card" onclick="nav('screen-confirm')">
+                <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/0f89c979-e091-4b9d-8df7-7a68674df169" class="card-img" alt="Lot 2">
+                <div class="card-info">
+                    <div class="card-name">Parking Lot 2</div>
+                    <div class="card-addr">Mercury Street, GCH</div>
+                </div>
+            </div>
+
+            <div class="parking-card" onclick="nav('screen-confirm')">
+                <img src="https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/0f89c979-e091-4b9d-8df7-7a68674df169" class="card-img" alt="Lot 3">
+                <div class="card-info">
+                    <div class="card-name">Parking Lot 3</div>
+                    <div class="card-addr">Neptune Street, GCH</div>
+                </div>
+            </div>
+
+            <button class="btn-logout" onclick="nav('screen-logout-confirm')">Log Out</button>
+        </div>
+
+        <div id="view-map">
+            <div id="map-container"></div>
+        </div>
+    </div>
+
+    <div id="screen-confirm" class="screen status-screen">
+        <div class="preview-header">
+            <span class="back-link" onclick="nav('screen-home')">← Change</span>
+            <span class="preview-title">Preview</span>
+            <div style="width:50px;"></div>
+        </div>
+
+        <div class="confirm-hero">
+            <div class="info-icon-circle">i</div>
+            <div class="hero-text">Please confirm the following information and submit your reservation.</div>
+        </div>
+
+        <div class="ticket-container">
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="icon-svg">
+                         <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <div style="font-size:18px; font-weight:bold;">Parking Spot 1</div>
+                        <div style="font-size:12px; color:#888;">BSU - Alangilan Campus</div>
+                        <div style="font-size:12px; color:#888;">4029</div>
+                    </div>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Date</span>
+                    <span class="ticket-value dynamic-date">Wednesday, 11/05/2025</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Time</span>
+                    <span class="ticket-value dynamic-time">8:30 am - 9:30 am</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-action-area">
+            <button class="btn-primary" onclick="nav('screen-reserve-success')">Submit</button>
+        </div>
+    </div>
+
+    <div id="screen-reserve-success" class="screen status-screen">
+        <div class="status-header">
+            <div class="status-icon-circle">
+                <span class="check-mark">✔</span>
+            </div>
+            <div class="status-text">
+                You have successfully reserved following space.
+            </div>
+        </div>
+
+        <div class="ticket-container">
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="icon-svg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <div style="font-size:18px; font-weight:bold;">Parking Spot 1</div>
+                        <div style="font-size:12px; color:#888;">BSU - Alangilan Campus</div>
+                        <div style="font-size:12px; color:#888;">4029</div>
+                    </div>
+                </div>
+
+                <div class="ticket-row">
+                    <span class="ticket-label">Date</span>
+                    <span class="ticket-value dynamic-date">Wednesday, 11/05/2025</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Time</span>
+                    <span class="ticket-value dynamic-time">8:30 am - 9:30 am</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-action-area">
+            <button class="btn-outline" onclick="nav('screen-cancel-confirm')">Cancel Reservation</button>
+            <button class="btn-primary" onclick="nav('screen-home')">Back to Home</button>
+        </div>
+    </div>
+
+    <div id="screen-cancel-confirm" class="screen status-screen">
+        <div class="status-header">
+            <div class="status-icon-circle">
+                <span class="check-mark">✔</span>
+            </div>
+            <div class="status-text">
+                You have successfully canceled your reservation.
+            </div>
+        </div>
+
+        <div class="ticket-container">
+            <div class="ticket-card">
+                <div class="ticket-header">
+                    <div class="icon-svg">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="1" y="3" width="15" height="13"></rect>
+                            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                        </svg>
+                    </div>
+                    <div>
+                        <div style="font-size:18px; font-weight:bold;">Parking Spot 1</div>
+                        <div style="font-size:12px; color:#888;">BSU - Alangilan Campus</div>
+                        <div style="font-size:12px; color:#888;">4029</div>
+                    </div>
+                </div>
+
+                <div class="ticket-row">
+                    <span class="ticket-label">Date</span>
+                    <span class="ticket-value dynamic-date">Wednesday, 11/05/2025</span>
+                </div>
+                <div class="ticket-row">
+                    <span class="ticket-label">Time</span>
+                    <span class="ticket-value dynamic-time">8:30 am - 9:30 am</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-action-area">
+            <button class="btn-primary" onclick="nav('screen-home')">Back to Home</button>
+        </div>
+    </div>
+
+    <div id="screen-logout-confirm" class="screen" style="justify-content: center; align-items: center; background: rgba(0,0,0,0.5);">
+        <div style="background: white; width: 80%; border-radius: 12px; padding: 30px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+            <div style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Log Out</div>
+            <p style="color: #666; margin-bottom: 30px;">Are you sure you want to log out of your account?</p>
+            
+            <button class="btn-primary" onclick="nav('screen-login')" style="background-color: #FF5151; margin-bottom: 15px;">Yes, Log Out</button>
+            <button class="btn-outline" onclick="nav('screen-home')" style="margin-bottom: 0;">Cancel</button>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+
+</body>
+</html>

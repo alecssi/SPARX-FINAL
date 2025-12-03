@@ -1,0 +1,270 @@
+/* --- GLOBAL SETUP --- */
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #8daeb3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#app-container {
+    width: 100%;
+    max-width: 480px;
+    background-color: #F8F9FA;
+    height: 100%;
+    max-height: 900px;
+    position: relative;
+    box-shadow: 0 0 40px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- SCREEN MANAGEMENT --- */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    background-color: #F8F9FA;
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow-y: auto;
+}
+
+.active-screen {
+    display: flex;
+    z-index: 10;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- BUTTONS --- */
+.btn-primary {
+    background-color: #5100FF;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    width: 100%;
+    box-shadow: 0 4px 10px rgba(81, 0, 255, 0.2);
+    transition: 0.2s;
+}
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-outline {
+    background-color: white;
+    color: #5100FF;
+    border: 1px solid #5100FF;
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.btn-logout {
+    background-color: #ffebee;
+    color: #c62828;
+    border: 1px solid #ef9a9a;
+    border-radius: 8px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* --- HEADERS --- */
+.login-header {
+    background: #18004C;
+    padding: 80px 24px 60px 24px;
+    border-bottom-left-radius: 24px;
+    border-bottom-right-radius: 24px;
+    margin-bottom: 40px;
+}
+.home-header {
+    padding: 20px 24px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 20;
+    position: sticky;
+    top: 0;
+}
+
+.preview-header {
+    padding: 15px 24px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.preview-title { font-weight: bold; font-size: 18px; color: #000; }
+.back-link { color: #5100FF; font-size: 14px; cursor: pointer; text-decoration: none; display: flex; align-items: center; }
+
+/* --- LOGIN FORM --- */
+.login-title { color: white; font-size: 32px; font-weight: bold; }
+.login-form { padding: 0 24px; display: flex; flex-direction: column; gap: 20px; }
+.input-field {
+    padding: 16px;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #F8F9FA;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+.login-footer { margin-top: auto; padding: 24px; text-align: center; }
+
+/* --- HOME TABS & CONTENT --- */
+.tab-switch {
+    display: flex;
+    background: #EEE;
+    padding: 4px;
+    border-radius: 8px;
+    width: 180px;
+    margin: 0 auto;
+}
+.tab { flex: 1; text-align: center; padding: 6px; font-size: 13px; border-radius: 6px; cursor: pointer; transition: 0.2s; }
+.tab.active { background: #5100FF; color: white; font-weight: 600; }
+
+#view-list { display: block; padding: 20px; padding-bottom: 40px; }
+#view-map { display: none; height: 100%; width: 100%; flex: 1; z-index: 1;}
+
+#map-container { height: 100%; width: 100%; }
+
+.section-title { font-size: 14px; color: #888; margin-bottom: 12px; margin-top: 20px; }
+.section-title:first-child { margin-top: 0; }
+
+.parking-card {
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.parking-card:active { transform: scale(0.98); }
+.card-img {
+    width: 90px;
+    height: 70px;
+    border-radius: 8px;
+    object-fit: cover;
+    background-color: #ddd;
+}
+.card-info { display: flex; flex-direction: column; justify-content: center; }
+.card-name { font-size: 16px; font-weight: bold; color: #333; margin-bottom: 4px; }
+.card-addr { font-size: 12px; color: #888; }
+
+/* --- CONFIRMATION / SUCCESS STYLES --- */
+.status-screen {
+    background: #F5F5F5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+.confirm-hero {
+    background-color: #FEE6B7;
+    padding: 30px 24px 80px 24px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 200px;
+}
+.info-icon-circle {
+    width: 60px; height: 60px;
+    border: 4px solid #EF7B00;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 15px;
+    color: #EF7B00; font-weight: bold; font-size: 30px; font-family: serif;
+}
+.hero-text { color: #555; font-size: 14px; max-width: 220px; line-height: 1.4; }
+
+.status-header {
+    background-color: #b9f6ca;
+    padding: 40px 24px 80px 24px; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 220px;
+}
+.status-icon-circle {
+    width: 64px; height: 64px;
+    border: 4px solid #00C853; 
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+    background: #b9f6ca;
+}
+.check-mark { color: #00C853; font-size: 32px; font-weight: bold; }
+.status-text { font-size: 18px; color: #000; line-height: 1.5; max-width: 250px; margin: 0 auto; }
+
+.ticket-container {
+    padding: 0 24px;
+    margin-top: -60px;
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    z-index: 5;
+}
+
+.ticket-card {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    width: 100%;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+}
+
+.ticket-header { display: flex; gap: 15px; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+.ticket-row { margin-bottom: 12px; }
+.ticket-label { color: #D97706; font-size: 12px; margin-bottom: 4px; display: block; }
+.ticket-value { font-size: 16px; color: #000; font-weight: 500; }
+
+.bottom-action-area {
+    padding: 24px;
+    margin-top: auto; 
+    background: transparent;
+}
+
+.icon-svg { width: 50px; height: 50px; }
+
+/* Leaflet Popup Styles */
+.leaflet-popup-content-wrapper { border-radius: 8px; }
+.leaflet-popup-content { margin: 10px; font-family: 'Segoe UI', sans-serif; text-align: center; }
+.popup-btn {
+    background: #5100FF; color: white; border: none; padding: 5px 10px;
+    border-radius: 4px; margin-top: 5px; cursor: pointer; font-size: 12px;
+}
